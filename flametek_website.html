@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FLAMETEK – Industrial Combustion Solutions</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E8C97A;
+  --dark:#0D0D0D;
+  --dark2:#141414;
+  --dark3:#1A1A1A;
+  --dark4:#222222;
+  --text:#F0EDE6;
+  --muted:#9A9590;
+  --border:#2A2A2A;
+  --accent:#C9A84C;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,13,13,0.95);border-bottom:1px solid var(--border);padding:0 5%;}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-icon{width:36px;height:36px;background:var(--gold);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;}
+.logo-text{font-size:20px;font-weight:700;letter-spacing:3px;color:var(--text);}
+.logo-text span{color:var(--gold);}
+nav ul{display:flex;gap:32px;list-style:none;}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s;}
+nav a:hover{color:var(--gold);}
+.nav-cta{background:var(--gold);color:#000!important;padding:10px 22px;border-radius:2px;font-weight:600;letter-spacing:1px;}
+.nav-cta:hover{background:var(--gold-light);color:#000!important;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:100px 5% 60px;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%, #1a1000 0%, #0D0D0D 60%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px;}
+.flame-bg{position:absolute;right:-10%;top:50%;transform:translateY(-50%);width:600px;height:600px;background:radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);border-radius:50%;}
+.hero-content{position:relative;max-width:1200px;margin:0 auto;width:100%;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);padding:6px 16px;border-radius:2px;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:28px;}
+.hero h1{font-size:clamp(42px,6vw,80px);font-weight:800;line-height:1.05;letter-spacing:-1px;margin-bottom:24px;}
+.hero h1 span{color:var(--gold);}
+.hero-sub{font-size:18px;color:var(--muted);max-width:520px;line-height:1.7;margin-bottom:40px;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-primary{background:var(--gold);color:#000;padding:15px 32px;border:none;border-radius:2px;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background 0.2s;}
+.btn-primary:hover{background:var(--gold-light);}
+.btn-outline{background:transparent;color:var(--text);padding:15px 32px;border:1px solid var(--border);border-radius:2px;font-size:14px;font-weight:600;letter-spacing:1px;cursor:pointer;text-decoration:none;transition:all 0.2s;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{display:flex;gap:48px;margin-top:64px;padding-top:40px;border-top:1px solid var(--border);}
+.stat-num{font-size:32px;font-weight:700;color:var(--gold);}
+.stat-label{font-size:12px;color:var(--muted);letter-spacing:1px;margin-top:4px;}
+
+/* SECTION COMMONS */
+section{padding:100px 5%;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-tag{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;}
+.section-title{font-size:clamp(28px,4vw,46px);font-weight:700;line-height:1.1;margin-bottom:20px;}
+.section-sub{color:var(--muted);font-size:17px;line-height:1.7;max-width:560px;}
+.divider{width:48px;height:3px;background:var(--gold);margin:24px 0;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px;}
+.about-visual{position:relative;}
+.about-card{background:var(--dark3);border:1px solid var(--border);padding:40px;border-radius:2px;}
+.about-card-accent{position:absolute;top:-2px;left:0;width:80px;height:3px;background:var(--gold);}
+.about-features{display:flex;flex-direction:column;gap:20px;margin-top:32px;}
+.feat-item{display:flex;align-items:flex-start;gap:16px;}
+.feat-icon{width:40px;height:40px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;}
+.feat-title{font-size:14px;font-weight:600;margin-bottom:4px;}
+.feat-desc{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* PRODUCTS */
+.products-bg{background:var(--dark2);}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:60px;border:1px solid var(--border);}
+.product-card{background:var(--dark2);padding:36px 28px;position:relative;overflow:hidden;cursor:pointer;transition:background 0.3s;}
+.product-card:hover{background:var(--dark3);}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.product-card:hover::before{transform:scaleX(1);}
+.product-num{font-size:11px;color:rgba(201,168,76,0.4);letter-spacing:2px;margin-bottom:20px;}
+.product-icon{font-size:32px;margin-bottom:16px;}
+.product-name{font-size:16px;font-weight:600;margin-bottom:10px;}
+.product-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px;}
+.product-items{font-size:12px;color:rgba(201,168,76,0.7);line-height:1.8;}
+
+/* WHY PARTNER */
+.partner-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:60px;}
+.partner-card{background:var(--dark3);border:1px solid var(--border);padding:32px;border-radius:2px;position:relative;}
+.partner-card.featured{border-color:rgba(201,168,76,0.4);background:rgba(201,168,76,0.05);}
+.partner-num{font-size:42px;font-weight:800;color:rgba(201,168,76,0.15);position:absolute;top:16px;right:24px;}
+.partner-title{font-size:18px;font-weight:600;margin-bottom:10px;}
+.partner-desc{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* AI CHAT */
+.chat-section{background:var(--dark2);}
+.chat-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:60px;}
+.chat-box{background:var(--dark);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.chat-header{background:var(--dark3);border-bottom:1px solid var(--border);padding:16px 20px;display:flex;align-items:center;gap:10px;}
+.chat-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);}
+.chat-title-bar{font-size:13px;font-weight:600;color:var(--text);}
+.chat-sub-bar{font-size:11px;color:var(--muted);}
+.chat-messages{padding:20px;display:flex;flex-direction:column;gap:16px;min-height:280px;max-height:340px;overflow-y:auto;}
+.msg{max-width:85%;padding:12px 16px;border-radius:4px;font-size:13px;line-height:1.6;}
+.msg.bot{background:var(--dark3);border:1px solid var(--border);align-self:flex-start;}
+.msg.user{background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);align-self:flex-end;text-align:right;}
+.msg-name{font-size:10px;color:var(--muted);margin-bottom:4px;letter-spacing:1px;}
+.chat-input-area{border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:10px;}
+.chat-input{flex:1;background:var(--dark3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:2px;font-size:13px;outline:none;font-family:inherit;}
+.chat-input::placeholder{color:var(--muted);}
+.chat-send{background:var(--gold);border:none;color:#000;padding:10px 18px;border-radius:2px;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:1px;}
+.chat-send:hover{background:var(--gold-light);}
+.chat-info{padding:0;}
+.chat-info h3{font-size:24px;font-weight:700;margin-bottom:16px;}
+.chat-features{display:flex;flex-direction:column;gap:16px;margin-top:28px;}
+.chat-feat{display:flex;align-items:flex-start;gap:14px;}
+.chat-feat-icon{color:var(--gold);font-size:18px;margin-top:2px;}
+.chat-feat-text{font-size:14px;color:var(--muted);line-height:1.6;}
+.chat-feat-text strong{color:var(--text);}
+
+/* DEALER FORM */
+.form-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;margin-top:60px;}
+.form-info{}
+.form-info p{color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:24px;}
+.form-trust{display:flex;flex-direction:column;gap:12px;margin-top:32px;}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);}
+.trust-check{color:var(--gold);}
+.dealer-form{background:var(--dark3);border:1px solid var(--border);padding:40px;border-radius:2px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{margin-bottom:20px;}
+.form-label{font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;display:block;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--dark);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:2px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(154,149,144,0.5);}
+.form-select option{background:var(--dark2);}
+.form-textarea{resize:vertical;min-height:100px;}
+.form-submit{width:100%;background:var(--gold);color:#000;border:none;padding:15px;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:2px;margin-top:8px;transition:background 0.2s;}
+.form-submit:hover{background:var(--gold-light);}
+.form-note{font-size:11px;color:var(--muted);text-align:center;margin-top:14px;}
+
+/* TESTIMONIALS */
+.testi-bg{background:var(--dark2);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+.testi-card{background:var(--dark);border:1px solid var(--border);padding:32px;border-radius:2px;}
+.testi-quote{font-size:32px;color:var(--gold);line-height:1;margin-bottom:16px;font-family:Georgia,serif;}
+.testi-text{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:24px;}
+.testi-author{border-top:1px solid var(--border);padding-top:16px;}
+.testi-name{font-size:14px;font-weight:600;}
+.testi-role{font-size:12px;color:var(--muted);margin-top:2px;}
+
+/* FOOTER */
+footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 5% 32px;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-logo{font-size:22px;font-weight:800;letter-spacing:3px;color:var(--text);margin-bottom:14px;}
+.footer-logo span{color:var(--gold);}
+.footer-desc{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:20px;}
+.footer-contact{font-size:13px;color:var(--muted);line-height:2;}
+.footer-contact a{color:var(--gold);text-decoration:none;}
+.footer-heading{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--text);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-size:12px;color:var(--muted);}
+.footer-tag{font-size:12px;color:rgba(201,168,76,0.5);}
+
+/* SUCCESS MSG */
+.success-msg{display:none;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.4);padding:20px;border-radius:2px;text-align:center;margin-top:16px;}
+.success-msg.show{display:block;}
+
+@media(max-width:900px){
+  .about-grid,.chat-layout,.form-layout,.footer-top{grid-template-columns:1fr;}
+  .products-grid,.partner-grid,.testi-grid{grid-template-columns:1fr 1fr;}
+  .hero-stats{gap:28px;}
+  nav ul{display:none;}
+}
+@media(max-width:600px){
+  .products-grid,.partner-grid,.testi-grid,.form-row{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon"></div>
+      <span class="logo-text">FLAME<span>TEK</span></span>
+    </a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#partner">Why Partner</a></li>
+      <li><a href="#ai-assist">AI Assistant</a></li>
+      <li><a href="#dealer" class="nav-cta">Become a Dealer</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="flame-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 New Brand Launch 2025</div>
+    <h1>Precision.<br/>Power.<br/><span>Performance.</span></h1>
+    <p class="hero-sub">Premium industrial combustion solutions for commercial kitchens, hotels, caterers, and institutional kitchens. Built in India. Trusted worldwide.</p>
+    <div class="hero-actions">
+      <a href="#dealer" class="btn-primary">Become a Dealer</a>
+      <a href="#products" class="btn-outline">View Products</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Years of expertise</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Products delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">ISO</div>
+        <div class="stat-label">Certified quality</div>
+      </div>
+      <div>
+        <div class="stat-num">PAN</div>
+        <div class="stat-label">India network</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">Who We Are</div>
+        <h2 class="section-title">Forged in Fire.<br/>Built for Industry.</h2>
+        <div class="divider"></div>
+        <p style="color:var(--muted);font-size:15px;line-height:1.9;margin-bottom:20px;">FLAMETEK is a new-generation industrial brand launching in 2025, backed by over 30 years of manufacturing expertise in cast iron combustion equipment from Rajkot, Gujarat — the industrial heartland of India.</p>
+        <p style="color:var(--muted);font-size:15px;line-height:1.9;">We manufacture premium gas burners, bhattis, pan supports, and LPG fittings designed to perform at the highest level — in commercial kitchens, hotels, catering units, and institutional settings.</p>
+      </div>
+      <div class="about-visual">
+        <div class="about-card">
+          <div class="about-card-accent"></div>
+          <div style="font-size:13px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;">Our Strengths</div>
+          <div class="about-features">
+            <div class="feat-item">
+              <div class="feat-icon">🏭</div>
+              <div>
+                <div class="feat-title">State-of-the-art manufacturing</div>
+                <div class="feat-desc">Modern casting and fabrication facility in Rajkot, Gujarat with strict quality controls at every stage.</div>
+              </div>
+            </div>
+            <div class="feat-item">
+              <div class="feat-icon">🔬</div>
+              <div>
+                <div class="feat-title">ISO certified processes</div>
+                <div class="feat-desc">Every product meets international quality benchmarks for combustion efficiency and durability.</div>
+              </div>
+            </div>
+            <div class="feat-item">
+              <div class="feat-icon">🌍</div>
+              <div>
+                <div class="feat-title">Export-ready</div>
+                <div class="feat-desc">Products designed for Indian and international markets — UAE, Africa, Southeast Asia.</div>
+              </div>
+            </div>
+            <div class="feat-item">
+              <div class="feat-icon">⚙️</div>
+              <div>
+                <div class="feat-title">Custom OEM solutions</div>
+                <div class="feat-desc">We work closely with dealers to develop custom specifications and private-label options.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products-bg">
+  <div class="section-inner">
+    <div class="section-tag">Our Products</div>
+    <h2 class="section-title">Complete Combustion Range</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Premium cast iron and stainless steel solutions for every commercial kitchen need.</p>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-num">01</div>
+        <div class="product-icon">🔥</div>
+        <div class="product-name">Gas Burners</div>
+        <div class="product-desc">High-pressure LPG and PNG burners for heavy-duty commercial use.</div>
+        <div class="product-items">→ LPG High Pressure Burner<br/>→ PNG M-22 / M-35 Burner<br/>→ T-22 / T-35 Burner<br/>→ Dosa Burner<br/>→ LPG Bottom Burner<br/>→ Cast Iron Ring Burner</div>
+      </div>
+      <div class="product-card">
+        <div class="product-num">02</div>
+        <div class="product-icon">🍞</div>
+        <div class="product-name">Chapati & Roti Bhatti</div>
+        <div class="product-desc">Precision-crafted bhattis for chapati and roti making at scale.</div>
+        <div class="product-items">→ SS Chapati Bhatti (Cast Iron Puffer)<br/>→ SS Bhatti (Stud Puffer)<br/>→ Ceramic Stud Puffer Bhatti<br/>→ Single & Multi-Burner Ranges<br/>→ Dosa Bhatti 24×36 Inch</div>
+      </div>
+      <div class="product-card">
+        <div class="product-num">03</div>
+        <div class="product-icon">🫕</div>
+        <div class="product-name">Pan Supports & Woks</div>
+        <div class="product-desc">Cast iron pan supports and Chinese dooms for all pan sizes.</div>
+        <div class="product-items">→ Cast Iron Pan Support (8"–16")<br/>→ Flower Type Pan Support<br/>→ Doom Type Pan Support<br/>→ Chinese Round Doom<br/>→ Chinese Square Doom</div>
+      </div>
+      <div class="product-card">
+        <div class="product-num">04</div>
+        <div class="product-icon">🏨</div>
+        <div class="product-name">Commercial Cooking Ranges</div>
+        <div class="product-desc">Heavy-duty SS cooking ranges for hotels, hospitals, and caterers.</div>
+        <div class="product-items">→ 2 Burner Heavy Range (24×45")<br/>→ 3 Burner Heavy Range<br/>→ Round SS Bhatti<br/>→ Square SS Bhatti<br/>→ Bain Marie</div>
+      </div>
+      <div class="product-card">
+        <div class="product-num">05</div>
+        <div class="product-icon">🔩</div>
+        <div class="product-name">LPG Brass Parts & Fittings</div>
+        <div class="product-desc">Complete range of LPG brass components for safe, reliable gas connections.</div>
+        <div class="product-items">→ Brass Nozzle Valve<br/>→ Needle Control Valve<br/>→ LPG F Valve<br/>→ Brass Regulator<br/>→ Pilot Burner<br/>→ High Pressure Brass Tee</div>
+      </div>
+      <div class="product-card">
+        <div class="product-num">06</div>
+        <div class="product-icon">🛢️</div>
+        <div class="product-name">Puffer Plates & Gas Hose</div>
+        <div class="product-desc">Chapati puffer plates and high-quality LPG gas hose pipes.</div>
+        <div class="product-items">→ Cast Iron Chapati Puffer Plate<br/>→ Ceramic Puffer Plate<br/>→ LPG Gas Hose Pipe<br/>→ Hexagon Brass Nut<br/>→ Gas Cylinder Regulator</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="#dealer" class="btn-primary">Enquire About Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY PARTNER -->
+<section id="partner">
+  <div class="section-inner">
+    <div class="section-tag">For Dealers & Distributors</div>
+    <h2 class="section-title">Why Partner with FLAMETEK?</h2>
+    <div class="divider"></div>
+    <p class="section-sub">We're building a network of committed partners across India. Here's what you gain when you partner with us.</p>
+    <div class="partner-grid">
+      <div class="partner-card featured">
+        <div class="partner-num">01</div>
+        <div class="partner-title">Exclusive Territory Rights</div>
+        <div class="partner-desc">Get protected dealership in your city or region. We limit the number of partners per area to ensure healthy margins and minimal competition.</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-num">02</div>
+        <div class="partner-title">Attractive Margins</div>
+        <div class="partner-desc">Competitive dealer pricing with generous margins built in. Our products are priced for the market — not so cheap they undercut your sales, not so costly they don't move.</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-card-accent"></div>
+        <div class="partner-num">03</div>
+        <div class="partner-title">Marketing Support</div>
+        <div class="partner-desc">We provide ready-to-use marketing materials, product catalogs, sample sets, and digital assets to help you pitch to customers confidently.</div>
+      </div>
+      <div class="partner-card featured">
+        <div class="partner-num">04</div>
+        <div class="partner-title">Direct Factory Support</div>
+        <div class="partner-desc">Work directly with our Rajkot factory. Fast turnaround, flexible order quantities, and responsive account management — no middlemen in between.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section id="ai-assist" class="chat-section">
+  <div class="section-inner">
+    <div class="section-tag">AI-Powered Support</div>
+    <h2 class="section-title">Meet Your 24/7 Product Assistant</h2>
+    <div class="divider"></div>
+    <div class="chat-layout">
+      <div class="chat-info">
+        <p style="color:var(--muted);font-size:15px;line-height:1.9;margin-bottom:20px;">Our intelligent AI assistant can answer all your questions about FLAMETEK products, dealer terms, pricing, and more — any time of day, in seconds.</p>
+        <div class="chat-features">
+          <div class="chat-feat">
+            <div class="chat-feat-icon">🤖</div>
+            <div class="chat-feat-text"><strong>Product questions answered instantly</strong> — specs, sizes, compatibility, and use cases.</div>
+          </div>
+          <div class="chat-feat">
+            <div class="chat-feat-icon">📋</div>
+            <div class="chat-feat-text"><strong>Dealer inquiry support</strong> — MOQ, pricing tiers, territory availability, and onboarding.</div>
+          </div>
+          <div class="chat-feat">
+            <div class="chat-feat-icon">🌐</div>
+            <div class="chat-feat-text"><strong>Available 24/7</strong> — no waiting for business hours. Get answers when you need them.</div>
+          </div>
+          <div class="chat-feat">
+            <div class="chat-feat-icon">📩</div>
+            <div class="chat-feat-text"><strong>Lead capture</strong> — the AI collects your details and routes serious inquiries to our team.</div>
+          </div>
+        </div>
+        <div style="margin-top:32px;">
+          <a href="#dealer" class="btn-primary">Apply as Dealer Instead</a>
+        </div>
+      </div>
+      <div>
+        <div class="chat-box">
+          <div class="chat-header">
+            <div class="chat-dot"></div>
+            <div>
+              <div class="chat-title-bar">FLAMETEK AI Assistant</div>
+              <div class="chat-sub-bar">Powered by Claude · Online now</div>
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">
+              <div class="msg-name">FLAMETEK AI</div>
+              Welcome! I'm the FLAMETEK product assistant. Ask me anything about our gas burners, bhattis, dealer programs, or pricing. How can I help you today?
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <input class="chat-input" id="chatInput" type="text" placeholder="Ask about products, pricing, dealer terms..."/>
+            <button class="chat-send" onclick="sendChat()">Send</button>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin-top:10px;text-align:center;">Responses generated by AI. For confirmed pricing, contact our sales team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEALER FORM -->
+<section id="dealer">
+  <div class="section-inner">
+    <div class="form-layout">
+      <div class="form-info">
+        <div class="section-tag">Apply Now</div>
+        <h2 class="section-title">Become a FLAMETEK Dealer</h2>
+        <div class="divider"></div>
+        <p>We're inviting serious dealers and distributors to join the FLAMETEK network across India. Fill in the form and our team will be in touch within 48 hours.</p>
+        <div class="form-trust">
+          <div class="trust-item"><span class="trust-check">✦</span> No joining fee for early partners</div>
+          <div class="trust-item"><span class="trust-check">✦</span> Territory exclusivity available</div>
+          <div class="trust-item"><span class="trust-check">✦</span> Low minimum order quantities</div>
+          <div class="trust-item"><span class="trust-check">✦</span> Full product training provided</div>
+          <div class="trust-item"><span class="trust-check">✦</span> Direct factory pricing</div>
+        </div>
+      </div>
+      <div>
+        <div class="dealer-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" class="form-input" placeholder="Your name"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Business Name *</label>
+              <input type="text" class="form-input" placeholder="Company / Shop name"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Mobile Number *</label>
+              <input type="tel" class="form-input" placeholder="+91 XXXXX XXXXX"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-input" placeholder="you@business.com"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">City *</label>
+              <input type="text" class="form-input" placeholder="Your city"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">State *</label>
+              <select class="form-select">
+                <option value="">Select state</option>
+                <option>Gujarat</option>
+                <option>Maharashtra</option>
+                <option>Rajasthan</option>
+                <option>Madhya Pradesh</option>
+                <option>Uttar Pradesh</option>
+                <option>Delhi / NCR</option>
+                <option>Punjab</option>
+                <option>Karnataka</option>
+                <option>Tamil Nadu</option>
+                <option>Telangana</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Business Type *</label>
+            <select class="form-select">
+              <option value="">Select type</option>
+              <option>Kitchen Equipment Dealer</option>
+              <option>Hotel / Restaurant Supplier</option>
+              <option>Industrial Equipment Distributor</option>
+              <option>Hardware Dealer</option>
+              <option>LPG / Gas Equipment Dealer</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Products Interested In</label>
+            <textarea class="form-textarea" placeholder="E.g. gas burners, bhattis, pan supports, brass fittings..."></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Submit Dealer Application →</button>
+          <p class="form-note">We respond within 48 business hours. Your information is kept confidential.</p>
+          <div class="success-msg" id="successMsg">
+            ✦ Application received! Our team will contact you within 48 hours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-bg">
+  <div class="section-inner">
+    <div class="section-tag">Trusted By</div>
+    <h2 class="section-title">What Our Partners Say</h2>
+    <div class="divider"></div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">The burners are exceptionally durable and the flame consistency is better than anything else I've tried. My hotel kitchen runs on these.</div>
+        <div class="testi-author">
+          <div class="testi-name">Pranay J.</div>
+          <div class="testi-role">Hotel Kitchen Manager, Ahmedabad</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Cost-effective, quality packaging, and on-time delivery. As a distributor, the margins are solid and the products move fast in our market.</div>
+        <div class="testi-author">
+          <div class="testi-name">Rajani Wellness</div>
+          <div class="testi-role">Kitchen Equipment Distributor, Mumbai</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Outstanding performance and quality. The cast iron construction is heavy duty. Highly recommended for catering operations at scale.</div>
+        <div class="testi-author">
+          <div class="testi-name">Raj Gupta</div>
+          <div class="testi-role">Catering Business Owner, Delhi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">FLAME<span>TEK</span></div>
+        <div class="footer-desc">Premium industrial combustion solutions. Manufactured in Rajkot, Gujarat. Built for hotels, restaurants, caterers, and institutional kitchens across India and beyond.</div>
+        <div class="footer-contact">
+          📍 Rajkot, Gujarat, India<br/>
+          📞 <a href="tel:+918000380006">+91 80003 80006</a><br/>
+          ✉️ <a href="mailto:info@flametek.in">info@flametek.in</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Products</div>
+        <ul class="footer-links">
+          <li><a href="#products">Gas Burners</a></li>
+          <li><a href="#products">Chapati Bhatti</a></li>
+          <li><a href="#products">Pan Supports</a></li>
+          <li><a href="#products">Cooking Ranges</a></li>
+          <li><a href="#products">LPG Brass Fittings</a></li>
+          <li><a href="#products">Puffer Plates</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Partners</div>
+        <ul class="footer-links">
+          <li><a href="#dealer">Become a Dealer</a></li>
+          <li><a href="#partner">Why Partner</a></li>
+          <li><a href="#dealer">Distributor Program</a></li>
+          <li><a href="#ai-assist">AI Assistant</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Company</div>
+        <ul class="footer-links">
+          <li><a href="#about">About FLAMETEK</a></li>
+          <li><a href="#">Quality Certifications</a></li>
+          <li><a href="#">Export Enquiry</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 FLAMETEK. All rights reserved.</div>
+      <div class="footer-tag">✦ Precision. Power. Performance.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const API_KEY_PLACEHOLDER = "";
+
+async function sendChat(){
+  const input = document.getElementById('chatInput');
+  const messages = document.getElementById('chatMessages');
+  const q = input.value.trim();
+  if(!q) return;
+
+  const userMsg = document.createElement('div');
+  userMsg.className = 'msg user';
+  userMsg.innerHTML = '<div class="msg-name">You</div>' + q;
+  messages.appendChild(userMsg);
+  input.value = '';
+  messages.scrollTop = messages.scrollHeight;
+
+  const typing = document.createElement('div');
+  typing.className = 'msg bot';
+  typing.innerHTML = '<div class="msg-name">FLAMETEK AI</div>Thinking...';
+  messages.appendChild(typing);
+  messages.scrollTop = messages.scrollHeight;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:`You are the FLAMETEK AI product assistant. FLAMETEK is a premium Indian industrial brand manufacturing cast iron gas burners, LPG/PNG burners, chapati/roti bhattis, pan supports, Chinese dooms, stainless steel cooking ranges, LPG brass fittings, puffer plates, and gas hose pipes for commercial kitchens, hotels, restaurants, caterers, and institutional kitchens. The factory is in Rajkot, Gujarat, India. The brand has 30+ years of manufacturing expertise. You help dealers, distributors, and potential customers understand products, dealer terms, minimum order quantities, and how to get in touch. Be concise, professional, and helpful. Always encourage serious inquiries to fill the dealer application form on the website.`,
+        messages:[{role:'user', content:q}]
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || "Please contact us directly at info@flametek.in for assistance.";
+    typing.innerHTML = '<div class="msg-name">FLAMETEK AI</div>' + reply;
+  } catch(e){
+    typing.innerHTML = '<div class="msg-name">FLAMETEK AI</div>Our AI is temporarily unavailable. Please contact us at info@flametek.in or fill the dealer form below.';
+  }
+  messages.scrollTop = messages.scrollHeight;
+}
+
+document.getElementById('chatInput').addEventListener('keydown', e => {
+  if(e.key === 'Enter') sendChat();
+});
+
+function submitForm(){
+  document.getElementById('successMsg').classList.add('show');
+  setTimeout(()=> document.getElementById('successMsg').classList.remove('show'), 5000);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault(); t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
